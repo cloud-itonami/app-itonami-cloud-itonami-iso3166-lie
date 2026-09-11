@@ -14,11 +14,11 @@ AGPL-3.0-or-later.
 An independent public-sector market-entry & procurement compliance
 actor for Liechtenstein, following the same "governed actor" pattern as
 every other `cloud-itonami-iso3166-*` repo in this fleet: a contained
-MarketEntry-LLM advisor (`src/marketentry/marketentryllm.cljc`) whose
+MarketEntry-LLM advisor (`src/marketentry/marketentryllm.cljk`) whose
 proposals are always censored by an independent Market-Entry Compliance
-Governor (`src/marketentry/governor.cljc`) before anything commits to
-the SSoT (`src/marketentry/store.cljc`), expressed as a langgraph-clj
-StateGraph (`src/marketentry/operation.cljc`) with human-in-the-loop
+Governor (`src/marketentry/governor.cljk`) before anything commits to
+the SSoT (`src/marketentry/store.cljk`), expressed as a langgraph-clj
+StateGraph (`src/marketentry/operation.cljk`) with human-in-the-loop
 approval and an append-only audit ledger.
 
 ## Why Liechtenstein is structurally distinctive
@@ -37,7 +37,7 @@ registration (via the Steuerverwaltung, the Tax Administration), and a
 foreign digital-service provider crossing the CHF 100'000
 worldwide-turnover threshold cannot register at all without first
 appointing a locally-based fiscal representative. See
-`src/marketentry/facts.cljc` and `src/marketentry/governor.cljc` for
+`src/marketentry/facts.cljk` and `src/marketentry/governor.cljk` for
 the full citation trail and an honest gap-disclosure of what was
 investigated and NOT used (the FMA, Liechtenstein's financial-services
 regulator, licenses banks/investment firms/insurance/asset
@@ -53,7 +53,7 @@ Alongside the market-entry / statute catalogs, this repo carries a
 `com-junkawasaki/root`) — national dishes, protected products, beverages,
 crafts, festivals and heritage sites for Liechtenstein:
 
-- `src/culture/facts.cljc` — the catalog, source of truth (keyed by
+- `src/culture/facts.cljk` — the catalog, source of truth (keyed by
   uppercase ISO3, mirroring `statute.facts`).
 - `schema/culture.edn` — DataScript schema.
 - `data/culture-tx.edn` — derived DataScript tx-data (regenerated from
@@ -73,7 +73,7 @@ Alongside the market-entry / statute catalogs, this repo carries a
 `com-junkawasaki/root`) — national dishes, protected products, beverages,
 crafts, festivals and heritage sites for Liechtenstein:
 
-- `src/culture/facts.cljc` — the catalog, source of truth (keyed by
+- `src/culture/facts.cljk` — the catalog, source of truth (keyed by
   uppercase ISO3, mirroring `statute.facts`).
 - `schema/culture.edn` — DataScript schema.
 - `data/culture-tx.edn` — derived DataScript tx-data (regenerated from

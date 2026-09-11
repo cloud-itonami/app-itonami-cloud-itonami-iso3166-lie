@@ -50,6 +50,6 @@ a general market-entry gate. An ordinary Handelsregister/ÖAWG-scoped
 engagement that is not itself a financial intermediary has no FMA gate
 to check. Rather than force an FMA check into this general-purpose
 governor, this gap is disclosed honestly here and in
-`src/marketentry/facts.cljc` / `src/marketentry/governor.cljc`. A future
+`src/marketentry/facts.cljk` / `src/marketentry/governor.cljk`. A future
 LIE financial-services-specific vertical would be the right place for an
 FMA licensing check.

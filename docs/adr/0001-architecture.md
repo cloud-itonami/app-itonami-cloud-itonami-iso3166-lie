@@ -17,5 +17,5 @@ The FMA (Financial Market Authority) was investigated and found to be
 sector-scoped (banks/investment firms/insurance/asset managers/
 crypto-asset providers under MiCAR), not a general market-entry gate,
 so it was deliberately excluded rather than force-fit. See
-`src/marketentry/facts.cljc` and `src/marketentry/governor.cljc` for the
+`src/marketentry/facts.cljk` and `src/marketentry/governor.cljk` for the
 full citation trail and gap disclosure.
