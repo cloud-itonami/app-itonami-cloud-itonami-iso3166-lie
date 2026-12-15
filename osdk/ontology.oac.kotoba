@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-lie
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.liemarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-lie")
+  (:iri-base "https://itonami.cloud/ns/lie-market-entry-compliance#")
+
+  (class :lie-market-entry-compliance/MarketEntryProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:lie-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lie-market-entry-compliance/proposalId)
+    (:required [:lie-market-entry-compliance/proposalId :lie-market-entry-compliance/entrantName :lie-market-entry-compliance/jurisdictionCode :lie-market-entry-compliance/procurementSector :lie-market-entry-compliance/fiscalRepMissing :lie-market-entry-compliance/peidUnverified :lie-market-entry-compliance/submittedAt :lie-market-entry-compliance/ledgerEntryId])
+    (:invariant "A MarketEntryProposal must carry both fiscalRepMissing and peidUnverified flags; the governor cannot evaluate without them.")
+    (:meaning "AdvisorOutput"))
+
+  (class :lie-market-entry-compliance/ComplianceGovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:lie-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lie-market-entry-compliance/decisionId)
+    (:required [:lie-market-entry-compliance/decisionId :lie-market-entry-compliance/outcome :lie-market-entry-compliance/rationale :lie-market-entry-compliance/humanApprovalRequired :lie-market-entry-compliance/decidedAt :lie-market-entry-compliance/proposalId :lie-market-entry-compliance/statutoryFactId])
+    (:invariant "No MarketEntryRegistryRecord may exist without a corresponding approved ComplianceGovernorDecision.")
+    (:meaning "CensoringAuthority"))
+
+  (class :lie-market-entry-compliance/MarketEntryRegistryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:lie-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lie-market-entry-compliance/registryEntryId)
+    (:required [:lie-market-entry-compliance/registryEntryId :lie-market-entry-compliance/entrantLegalName :lie-market-entry-compliance/eeaMemberStatus :lie-market-entry-compliance/customsUnionAgreement :lie-market-entry-compliance/registeredAt :lie-market-entry-compliance/decisionId])
+    (:invariant "Registry records are append-only; once committed, they cannot be modified or deleted.")
+    (:meaning "SingleSourceOfTruth"))
+
+  (class :lie-market-entry-compliance/StatutoryFact
+    (:extends [:kotoba/Resource])
+    (:implements [:lie-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lie-market-entry-compliance/statutoryFactId)
+    (:required [:lie-market-entry-compliance/statutoryFactId :lie-market-entry-compliance/legalBasis :lie-market-entry-compliance/factDescription :lie-market-entry-compliance/effectiveFrom :lie-market-entry-compliance/isCurrent :lie-market-entry-compliance/cultureFactId])
+    (:invariant "A StatutoryFact marked isCurrent=false must not be referenced by any active ComplianceGovernorDecision.")
+    (:meaning "LegalReference"))
+
+  (class :lie-market-entry-compliance/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:lie-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lie-market-entry-compliance/ledgerEntryId)
+    (:required [:lie-market-entry-compliance/ledgerEntryId :lie-market-entry-compliance/graphNodeId :lie-market-entry-compliance/transitionType :lie-market-entry-compliance/actorIdentity :lie-market-entry-compliance/recordedAt])
+    (:invariant "Audit ledger entries are strictly append-only and ordered by recordedAt; no entry may be edited after creation.")
+    (:meaning "ImmutableTrail"))
+
+  (class :lie-market-entry-compliance/CultureFact
+    (:extends [:kotoba/Resource])
+    (:implements [:lie-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :lie-market-entry-compliance/cultureFactId)
+    (:required [:lie-market-entry-compliance/cultureFactId :lie-market-entry-compliance/category :lie-market-entry-compliance/factValue :lie-market-entry-compliance/sourceReference])
+    (:invariant "CultureFacts must reference a source file within the repository (e.g., data/culture-tx.edn) to ensure provenance.")
+    (:meaning "ContextualDatum"))
+
+  (relation :lie-market-entry-compliance/proposalGovernorDecision
+    (:from :lie-market-entry-compliance/MarketEntryProposal)
+    (:to :lie-market-entry-compliance/ComplianceGovernorDecision)
+    (:foreign-key :lie-market-entry-compliance/proposalId))
+
+  (relation :lie-market-entry-compliance/governorDecisionRegistryRecord
+    (:from :lie-market-entry-compliance/ComplianceGovernorDecision)
+    (:to :lie-market-entry-compliance/MarketEntryRegistryRecord)
+    (:foreign-key :lie-market-entry-compliance/decisionId))
+
+  (relation :lie-market-entry-compliance/statutoryFactGovernorDecision
+    (:from :lie-market-entry-compliance/StatutoryFact)
+    (:to :lie-market-entry-compliance/ComplianceGovernorDecision)
+    (:foreign-key :lie-market-entry-compliance/statutoryFactId))
+
+  (relation :lie-market-entry-compliance/auditLedgerEntryProposal
+    (:from :lie-market-entry-compliance/AuditLedgerEntry)
+    (:to :lie-market-entry-compliance/MarketEntryProposal)
+    (:foreign-key :lie-market-entry-compliance/ledgerEntryId))
+
+  (relation :lie-market-entry-compliance/cultureFactStatutoryFact
+    (:from :lie-market-entry-compliance/CultureFact)
+    (:to :lie-market-entry-compliance/StatutoryFact)
+    (:foreign-key :lie-market-entry-compliance/cultureFactId))
+
+  (action :lie-market-entry-compliance/submit-market-entry-proposal
+    (:target :lie-market-entry-compliance/MarketEntryProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new MarketEntryProposal record and initiates the governor review pipeline."))
+
+  (action :lie-market-entry-compliance/issue-governor-decision
+    (:target :lie-market-entry-compliance/ComplianceGovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a compliance governor decision (approve, reject, or escalate) on a pending MarketEntryProposal."))
+
+  (action :lie-market-entry-compliance/commit-registry-record
+    (:target :lie-market-entry-compliance/MarketEntryRegistryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commits an approved market-entry outcome to the append-only SSoT registry."))
+
+  (action :lie-market-entry-compliance/append-audit-ledger-entry
+    (:target :lie-market-entry-compliance/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit entry to the ledger recording a state-graph transition."))
+
+  (action :lie-market-entry-compliance/register-statutory-fact
+    (:target :lie-market-entry-compliance/StatutoryFact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers or updates a canonical statutory fact used by the governor for compliance evaluation."))
+
+)
