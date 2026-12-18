@@ -1,22 +1,16 @@
-export {
-  appendAuditLedgerEntry,
-  commitRegistryRecord,
-  issueGovernorDecision,
-  registerStatutoryFact,
-  submitMarketEntryProposal,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  ComplianceGovernorDecision,
-  CultureFact,
-  MarketEntryProposal,
-  MarketEntryRegistryRecord,
-  StatutoryFact,
+  RepositoryAnchor,
+  Iso3166LieConceptNode,
+  Iso3166LieCrosswalkEdge,
+  Iso3166LieReceipt,
+  Iso3166LieSchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

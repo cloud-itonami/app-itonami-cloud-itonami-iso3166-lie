@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryProposal } from './MarketEntryProposal.js';
-import type { MarketEntryRegistryRecord } from './MarketEntryRegistryRecord.js';
-import type { StatutoryFact } from './StatutoryFact.js';
+import type { Iso3166LieSchemeEntry } from './Iso3166LieSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,47 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ComplianceGovernorDecision {
+export namespace Iso3166LieReceipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'decidedAt'
-    | 'decisionId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'humanApprovalRequired'
-    | 'outcome'
-    | 'proposalId'
-    | 'rationale'
-    | 'statutoryFactId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly proposals: $SingleLinkAccessor<MarketEntryProposal>;
-    readonly registryRecords: MarketEntryRegistryRecord.ObjectSet;
-    readonly statutoryFacts: $SingleLinkAccessor<StatutoryFact>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166LieSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecidedAt'
-     */
-    readonly decidedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DecisionId'
-     */
-    readonly decisionId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -79,33 +70,39 @@ export namespace ComplianceGovernorDecision {
     /**
      *   property status: active
      *
-     *   display name: 'HumanApprovalRequired'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly humanApprovalRequired: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Outcome'
+     *   display name: 'ReceiptId'
      */
-    readonly outcome: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'RootCid'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatutoryFactId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly statutoryFactId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -118,38 +115,44 @@ export namespace ComplianceGovernorDecision {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ComplianceGovernorDecision, ComplianceGovernorDecision.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166LieReceipt, Iso3166LieReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernorDecision.Props = keyof ComplianceGovernorDecision.Props,
-  > = $Osdk.Instance<ComplianceGovernorDecision, OPTIONS, K>;
+    K extends keyof Iso3166LieReceipt.Props = keyof Iso3166LieReceipt.Props,
+  > = $Osdk.Instance<Iso3166LieReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ComplianceGovernorDecision.Props = keyof ComplianceGovernorDecision.Props,
+    K extends keyof Iso3166LieReceipt.Props = keyof Iso3166LieReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ComplianceGovernorDecision extends $ObjectTypeDefinition {
+export interface Iso3166LieReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ComplianceGovernorDecision';
-  primaryKeyApiName: 'decisionId';
+  apiName: 'Iso3166LieReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ComplianceGovernorDecision.ObjectSet;
-    props: ComplianceGovernorDecision.Props;
-    linksType: ComplianceGovernorDecision.Links;
-    strictProps: ComplianceGovernorDecision.StrictProps;
-    requiredProps: 'decisionId';
-    apiName: 'ComplianceGovernorDecision';
-    description: 'An independent decision record produced by the Market-Entry Compliance Governor, censoring or approving each MarketEntry-LLM proposal before it commits to the SSoT.';
-    displayName: 'Compliance Governor Decision';
+    objectSet: Iso3166LieReceipt.ObjectSet;
+    props: Iso3166LieReceipt.Props;
+    linksType: Iso3166LieReceipt.Links;
+    strictProps: Iso3166LieReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166LieReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-LIE.';
+    displayName: 'ISO3166-LIE Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,38 +160,30 @@ export interface ComplianceGovernorDecision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      proposals: $ObjectMetadata.Link<MarketEntryProposal, false>;
-      registryRecords: $ObjectMetadata.Link<MarketEntryRegistryRecord, true>;
-      statutoryFacts: $ObjectMetadata.Link<StatutoryFact, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166LieSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'decisionId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecidedAt'
-       */
-      decidedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DecisionId'
-       */
-      decisionId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,33 +205,39 @@ export interface ComplianceGovernorDecision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HumanApprovalRequired'
+       *   display name: 'OntologyVerificationState'
        */
-      humanApprovalRequired: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Outcome'
+       *   display name: 'ReceiptId'
        */
-      outcome: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'RootCid'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatutoryFactId'
+       *   display name: 'SchemeEntryId'
        */
-      statutoryFactId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -249,22 +250,28 @@ export interface ComplianceGovernorDecision extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ComplianceGovernorDecision';
+    rid: 'ri.Iso3166LieReceipt';
     status: 'ACTIVE';
-    titleProperty: 'decisionId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ComplianceGovernorDecision = {
+export const Iso3166LieReceipt = {
   type: 'object',
-  apiName: 'ComplianceGovernorDecision',
+  apiName: 'Iso3166LieReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'decisionId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ComplianceGovernorDecision',
+    rid: 'ri.Iso3166LieReceipt',
   },
-} satisfies ComplianceGovernorDecision & { internalDoNotUseMetadata: { rid: string } } as ComplianceGovernorDecision;
+} satisfies Iso3166LieReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166LieReceipt;
